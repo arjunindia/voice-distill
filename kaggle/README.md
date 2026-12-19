@@ -8,6 +8,10 @@ Recommended session: GPU **T4 x2**, internet on, the project attached (upload as
 private dataset or clone from your repo), and your target-voice clips available
 in `reference/raw/` (they are tiny; attach them with the project or a private dataset).
 
+The notebook `kaggle/corpus_pilot.ipynb` is self-bootstrapping: when imported into
+Kaggle on its own, it clones the project repo into `/kaggle/working/voice-distill`
+(or uses an attached copy) before running anything.
+
 ## 1. Disk budget (20 GB working disk)
 
 | Item | Approx. size | Where |

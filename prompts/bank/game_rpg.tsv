@@ -1,0 +1,27 @@
+# pid | category | text (VoxCPM2 + Echo base) | optional Echo override with inline event tags
+game_rpg_001 | game_rpg | Welcome, traveler! The finest blades in the realm, fresh off the anvil. Care to take a look? |
+game_rpg_002 | game_rpg | Potions! Healing draughts! Elixirs guaranteed to cure what ails you— or your money back! |
+game_rpg_003 | game_rpg | The road east is dangerous this time of year. Watch for the fog. And whatever you do, don't follow the lights. |
+game_rpg_004 | game_rpg | Ah, you must be the new recruit. Let's see how long you last. |
+game_rpg_005 | game_rpg | Your quest is clear: find the Sunstone before the eclipse. The fate of the valley depends on it. |
+game_rpg_006 | game_rpg | I've seen things in those ruins that would turn your hair white. And yet you want to go in anyway? |
+game_rpg_007 | game_rpg | Another settlement needs your help. Here, I'll mark it on your map. |
+game_rpg_008 | game_rpg | Ha! You call that a swing? My grandmother swings a sword harder than that! | (laughs) You call that a swing? My grandmother swings a sword harder than that!
+game_rpg_009 | game_rpg | The boss of this dungeon breathes fire. Fire! So maybe, just maybe, put away the wooden shield? |
+game_rpg_010 | game_rpg | Level up! You've grown stronger. Choose a new skill to master. |
+game_rpg_011 | game_rpg | You've reached the checkpoint. Would you like to save your progress? |
+game_rpg_012 | game_rpg | Stock up before you leave. Once we're in the dungeon, the nearest shop is three days behind you. |
+game_rpg_013 | game_rpg | Hey, partner. You're not looking so good. Sit down, let me take a look at that arm. |
+game_rpg_014 | game_rpg | Incoming! Get behind me, I'll hold them off! Go, now! |
+game_rpg_015 | game_rpg | Nice hit! Keep it up, we're wearing him down! |
+game_rpg_016 | game_rpg | I'm out of arrows. I'm out of potions. I'm out of ideas. Any suggestions? |
+game_rpg_017 | game_rpg | The treasure room's just ahead. Stay alert; nobody guards a treasure room this quiet without a reason. |
+game_rpg_018 | game_rpg | Oh, you're back! Did you find the missing shipment? No? Then why are you smiling? |
+game_rpg_019 | game_rpg | I'll tell you what I told the last hero: the dragon's not the hard part. It's the walk back. |
+game_rpg_020 | game_rpg | Well fought! Your legend grows by the minute. Now go rest; tomorrow, we hunt. |
+game_rpg_021 | game_rpg | That's a fine piece of ore you've got there. I'll give you a fair price; no robbery, I promise. |
+game_rpg_022 | game_rpg | The village elder is looking for you. Said it was urgent. Then again, everything's urgent with him. |
+game_rpg_023 | game_rpg | Look out! It's an ambush! |
+game_rpg_024 | game_rpg | Come on, come on, pick a card, any card. Or just give me your gold; the result's the same. |
+game_rpg_025 | game_rpg | You're the one with the enchanted sword? Huh. I expected someone taller. |
+game_rpg_026 | game_rpg | Thank you, hero. You've given this town something to believe in again. |

@@ -1,0 +1,22 @@
+# Calibration probes used to pick the reference clip / cloning mode for each teacher.
+# probe_id | category | text | voxcpm2 style key
+p01 | anime_banter | You really thought I'd fall for that? Ha! Think again. | playful
+p02 | anime_banter | Wha— wait, you're serious? You're actually serious?! | excited
+p03 | anime_emotional | After everything we've been through... you're just going to leave? Just like that? | sad
+p04 | anime_emotional | I'm not going to give up! Not now, not ever! Do you hear me?! | determined
+p05 | game_rpg | Welcome, traveler! The finest blades in the realm, fresh off the anvil. Care to take a look? | neutral
+p06 | game_rpg | Look out! It's an ambush! | afraid
+p07 | game_narration | In a world where magic has all but vanished, one stubborn girl still dares to believe. | dramatic
+p08 | game_narration | Day forty-seven in the wasteland. Supplies are low. Hope is lower. But the radio crackled today, and for the first time in weeks, there was a voice on the other end. | neutral
+p09 | casual_chat | Okay, so listen to what happened at the grocery store today. You are not going to believe this. | cheerful
+p10 | casual_chat | So, uh, funny story about your car. Please don't be mad. | nervous
+p11 | conflict_drama | You had every chance to tell me the truth, and you chose to lie. Every single time. | angry
+p12 | conflict_drama | Listen to me very carefully, because I will only say this once: stay away from my family. | whisper
+p13 | comedy_performative | I'm not lazy, I'm in energy-saving mode. | dry
+p14 | comedy_performative | Congratulations! You've won... absolutely nothing. Please stop calling. | smug
+p15 | soft_expressive | Hey, take a breath. Okay? I'm right here. I'm not going anywhere. | soft
+p16 | soft_expressive | I'm not good at saying things like this, so... I love you. There. I said it. | nervous
+p17 | eventful_reactions | Wait— what?! That's impossible! | excited
+p18 | eventful_reactions | No way. NO WAY. There's no way that actually worked. | excited
+p19 | lexical_numbers_names | That'll be twenty-seven dollars and forty-five cents, please. | neutral
+p20 | nonspeech_echo | Don't laugh. Don't you dare laugh. It wasn't that funny. | playful

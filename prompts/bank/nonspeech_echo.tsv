@@ -1,0 +1,17 @@
+# pid | category | text (VoxCPM2 + Echo base) | optional Echo override with inline event tags
+nonspeech_echo_001 | nonspeech_echo | Oh, you did NOT just say that! ...Fine, what did he do this time? | Oh, you did NOT just say that! (laughs) Fine, what did he do this time?
+nonspeech_echo_002 | nonspeech_echo | Ha, okay, that's actually hilarious. I can't believe he said that to her face. | (laughs) Okay, that's actually hilarious. I can't believe he said that to her face.
+nonspeech_echo_003 | nonspeech_echo | I'm sorry, I can't. I just... I can't take that face seriously. | I'm sorry, (laughs) I can't. I just... I can't take that face seriously.
+nonspeech_echo_004 | nonspeech_echo | Yeah, no, that's fair. That's completely fair. I walked right into that one. | (laughs) Yeah, no, that's fair. That's completely fair. I walked right into that one.
+nonspeech_echo_005 | nonspeech_echo | So, um, funny story. I may have sort of accidentally deleted the thing. | So, um, funny story. I may have sort of accidentally deleted the thing. (laughs)
+nonspeech_echo_006 | nonspeech_echo | You're kidding. You're actually kidding me right now. Oh my god. | You're kidding. (laughs) You're actually kidding me right now. Oh my god.
+nonspeech_echo_007 | nonspeech_echo | Okay, okay, I give up. I have no idea what's going on anymore. | (laughs) Okay, okay, I give up. I have no idea what's going on anymore.
+nonspeech_echo_008 | nonspeech_echo | He flew? He actually flew? No, no, I don't believe it. I don't! | He flew? (laughs) He actually flew? No, no, I don't believe it. I don't!
+nonspeech_echo_009 | nonspeech_echo | Right, so we're lost, the map's upside down, and it's starting to rain. Great. | (laughs) Right, so we're lost, the map's upside down, and it's starting to rain. Great.
+nonspeech_echo_010 | nonspeech_echo | Don't laugh. Don't you dare laugh. It wasn't that funny. | Don't laugh. (laughs) Don't you dare laugh. It wasn't that funny.
+nonspeech_echo_011 | nonspeech_echo | Well, that went about as well as expected. | (laughs) Well, that went about as well as expected.
+nonspeech_echo_012 | nonspeech_echo | And then he just... he just fell over. Right in the middle of the ceremony. | And then he just... (laughs) he just fell over. Right in the middle of the ceremony.
+nonspeech_echo_013 | nonspeech_echo | I mean, I tried. I really did. It just turns out I'm terrible at this. | (laughs) I mean, I tried. I really did. It just turns out I'm terrible at this.
+nonspeech_echo_014 | nonspeech_echo | Oh, we are so dead. We are so, so dead. | (laughs) Oh, we are so dead. We are so, so dead.
+nonspeech_echo_015 | nonspeech_echo | No! Stop! Stop, come back here! I was just joking! | No! Stop! (laughs) Stop, come back here! I was just joking!
+nonspeech_echo_016 | nonspeech_echo | Okay, listen, whatever you do, don't tell my mom. | Okay, listen, (laughs) whatever you do, don't tell my mom.

@@ -1,0 +1,22 @@
+[project]
+name = "voice-distill"
+version = "0.1.0"
+description = "Corpus pipeline for distilling a single-voice expressive TTS student"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "numpy>=1.26",
+    "soundfile>=0.12",
+    "scipy>=1.11",
+    "pyyaml>=6.0",
+    "huggingface_hub>=0.23",
+]
+
+[project.optional-dependencies]
+# Local checks only; GPU scoring/generation extras are installed on Kaggle
+# (see kaggle/requirements.txt).
+dev = [
+    "pytest>=8",
+]
+
+[tool.uv]
+package = false

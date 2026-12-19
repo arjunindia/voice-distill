@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.uv/
+
+# data — never commit audio or large artifacts
+reference/raw/*
+reference/processed/*
+manifests/*.jsonl
+out/
+kaggle_out/
+*.flac
+*.wav
+*.mp3
+*.parquet
+*.log

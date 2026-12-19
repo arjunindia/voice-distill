@@ -1,0 +1,10 @@
+# Kaggle extras (install after the base environment; torch is preinstalled).
+# Generation:
+voxcpm>=2.0.3
+# Scoring (whisper backend):
+faster-whisper
+speechbrain
+librosa
+# Scoring (Cohere backend, more accurate, needs Python 3.11+; may conflict with voxcpm):
+#   transformers[torch,audio]>=5.27.0
+# Echo-TTS is installed separately from its repo (kaggle/README.md).

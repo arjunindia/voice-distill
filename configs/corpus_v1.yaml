@@ -1,0 +1,117 @@
+# Corpus v1 pilot configuration
+# 5-10 h conversational / voice-acting corpus for a single cloned voice.
+name: corpus_v1
+seed: 20261219
+
+# Canonical corpus format (what filtering exports for student training)
+canonical:
+  sample_rate: 44100
+  channels: 1
+  subtype: PCM_16
+  container: flac
+
+# VoxCPM2 style prefixes. The key is the style label stored in metadata;
+# the value is the literal parenthetical instruction prepended to the text.
+# "neutral" means no prefix.
+styles:
+  neutral: ""
+  cheerful: "(cheerful, bright tone)"
+  excited: "(excited, faster pace)"
+  playful: "(playful, teasing tone)"
+  dry: "(deadpan, dry tone)"
+  angry: "(angry, forceful)"
+  soft: "(soft, gentle voice)"
+  sad: "(sad, trembling voice)"
+  nervous: "(nervous, hesitant)"
+  whisper: "(whispering, tense)"
+  dramatic: "(dramatic, theatrical)"
+  tired: "(tired, flat voice)"
+  smug: "(smug, condescending)"
+  afraid: "(scared, breathless)"
+  warm: "(warm, reassuring)"
+  determined: "(determined, intense)"
+
+# Which styles to apply to each prompt category (VoxCPM2). The builder
+# deterministically picks `voxcpm2.styles_per_prompt` of these per prompt.
+category_styles:
+  anime_banter: [playful, smug, angry, excited, dry]
+  anime_emotional: [sad, angry, determined, soft, afraid]
+  game_rpg: [cheerful, smug, tired, dramatic, neutral]
+  game_narration: [dramatic, whisper, excited, neutral]
+  casual_chat: [cheerful, tired, dry, playful, neutral]
+  eventful_reactions: [excited, afraid, angry, playful, neutral]
+  conflict_drama: [angry, smug, whisper, nervous, neutral]
+  comedy_performative: [dry, playful, smug, cheerful, neutral]
+  soft_expressive: [soft, warm, whisper, nervous, cheerful]
+  lexical_numbers_names: [neutral, cheerful, tired, dramatic]
+  nonspeech_echo: [neutral, playful, cheerful, dramatic]
+
+# Prompt categories that go into the Echo expressive slice.
+echo_categories:
+  - anime_banter
+  - anime_emotional
+  - game_rpg
+  - game_narration
+  - casual_chat
+  - eventful_reactions
+  - conflict_drama
+  - comedy_performative
+  - soft_expressive
+  - nonspeech_echo
+
+pilot:
+  voxcpm2:
+    styles_per_prompt: 4
+    # 4 styles x 5 seeds = 20 pitches per prompt. After QC this lands the
+    # VoxCPM2 bulk near the 5 h target; lower to 3-4 for a quick first run.
+    seeds_per_style: 5
+  echo:
+    seeds_per_prompt: 3
+  val_fraction: 0.05
+
+# Defaults written into the manifest (the generation scripts also take CLI overrides)
+generation:
+  voxcpm2:
+    model_id: openbmb/VoxCPM2
+    cfg_value: 2.0
+    inference_timesteps: 10
+    retry_badcase: true
+    reference: primary          # primary | voicepack | <processed clip id>
+    mode: reference             # reference | ultimate
+    max_len: 4096
+  echo:
+    model_id: jordand/echo-tts-base
+    ae_id: jordand/fish-s1-dac-min
+    num_steps: 40
+    cfg_scale_text: 3.0
+    cfg_scale_speaker: 8.0
+    cfg_min_t: 0.5
+    cfg_max_t: 1.0
+    truncation_factor: 0.8
+    rescale_k: 1.0
+    rescale_sigma: 3.0
+    sequence_length: 640
+    speaker_kv_scale: null
+    reference: voicepack
+
+# Filtering thresholds (tune after the calibration batch; stored in metadata)
+filter:
+  min_duration_s: 1.0
+  max_duration_s: 20.0
+  max_silence_ratio: 0.35
+  min_rms_dbfs: -40.0
+  max_clipped_fraction: 0.001
+  max_wer: 0.25
+  min_similarity: 0.55
+  trim_silence: true
+  trim_threshold_dbfs: -45.0
+  trim_pad_ms: 50
+  fade_ms: 10
+  sample_rate: 44100
+  canonical_dir: canonical
+
+# Corpus v1 pilot targets (approximate; adjust once average clip length is known)
+targets:
+  total_hours: 6.0
+  voxcpm2_hours: 5.0
+  echo_hours: 1.0

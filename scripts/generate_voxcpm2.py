@@ -81,6 +81,17 @@ def _opt(value, p: dict[str, Any], key: str, default: Any) -> Any:
     return p.get(key, default)
 
 
+def _accepts_seed(model: Any) -> bool:
+    """voxcpm 2.0.3 has no ``seed`` argument (added later); detect it."""
+    import inspect
+
+    fn = getattr(model, "_generate", None) or getattr(model, "generate", None)
+    try:
+        return "seed" in inspect.signature(fn).parameters
+    except (TypeError, ValueError):
+        return False
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--manifest", default=str(PROJECT_ROOT / "manifests" / "voxcpm2_v1.jsonl"))
@@ -157,9 +168,10 @@ def main() -> None:
     except Exception as e:  # pragma: no cover - GPU-only path
         raise SystemExit(f"failed to load VoxCPM2 ({model_id}): {type(e).__name__}: {e}") from e
     sample_rate = int(getattr(model.tts_model, "sample_rate", 48000))
+    seed_arg = _accepts_seed(model)
     print(
         f"[{TEACHER}] loaded; sample_rate={sample_rate} Hz, reference='{ref_name}' ({entry['clip_id']}), "
-        f"mode={mode}, base_seed={base_seed}",
+        f"mode={mode}, base_seed={base_seed}, seed={'arg' if seed_arg else 'global_rng'}",
         flush=True,
     )
 
@@ -176,8 +188,17 @@ def main() -> None:
             "inference_timesteps": int(_opt(args.timesteps, p, "inference_timesteps", gen_cfg.get("inference_timesteps", 10))),
             "max_len": int(_opt(args.max_len, p, "max_len", gen_cfg.get("max_len", 4096))),
             "retry_badcase": bool(_opt(args.retry_badcase, p, "retry_badcase", gen_cfg.get("retry_badcase", True))),
-            "seed": seed,
         }
+        if seed_arg:
+            kwargs["seed"] = seed
+        else:
+            # Older voxcpm releases seed through the global RNG instead.
+            import torch
+
+            torch.manual_seed(seed)
+            if torch.cuda.is_available():
+                torch.cuda.manual_seed_all(seed)
+            np.random.seed(seed % (2**32))
         if mode == "ultimate":
             kwargs["prompt_wav_path"] = ref_path
             kwargs["prompt_text"] = prompt_text
@@ -196,6 +217,7 @@ def main() -> None:
             "native_sr": sample_rate,
             "duration_s": round(float(arr.size) / sample_rate, 4),
             "actual_seed": seed,
+            "seed_applied": "arg" if seed_arg else "global_rng",
             "mode": mode,
             "reference": dict(ref_record),
             "teacher_text_consumed": consumed_text,

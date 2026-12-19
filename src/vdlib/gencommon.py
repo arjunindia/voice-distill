@@ -75,10 +75,11 @@ def run_generation(
         "dry_run": bool(dry_run),
     }
     if dry_run:
+        hint = " (all remaining clips failed; rerun with --retry-failed)" if (not pending_all and skipped_failed) else ""
         print(
             f"[{teacher}] dry-run shard {shard_index}/{num_shards}: selected={len(selected)} "
             f"pending={len(pending_all)} planned={len(pending)} skipped_ok={skipped_ok} "
-            f"skipped_failed={skipped_failed}",
+            f"skipped_failed={skipped_failed}{hint}",
             flush=True,
         )
         return summary

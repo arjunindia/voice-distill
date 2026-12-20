@@ -1,6 +1,15 @@
 from __future__ import annotations
 
-from vdlib.asr import word_timing_stats
+from vdlib.asr import _ct2_device, word_timing_stats
+
+
+def test_ct2_device_normalizes_cuda_strings():
+    assert _ct2_device("cuda") == ("cuda", 0)
+    assert _ct2_device("cuda:0") == ("cuda", 0)
+    assert _ct2_device("cuda:1") == ("cuda", 1)
+    assert _ct2_device("CUDA:1") == ("cuda", 1)
+    assert _ct2_device("cpu") == ("cpu", 0)
+    assert _ct2_device("") == ("cpu", 0)
 
 
 def _w(text, start, end):

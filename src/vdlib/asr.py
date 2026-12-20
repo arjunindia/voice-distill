@@ -45,6 +45,16 @@ def word_timing_stats(words: list[dict[str, Any]] | None, pause_min_s: float = 0
     }
 
 
+def _ct2_device(device: str) -> tuple[str, int]:
+    """CTranslate2 wants ``device='cuda'`` plus ``device_index``, not ``'cuda:0'``."""
+    d = (device or "cpu").strip().lower()
+    if d.startswith("cuda"):
+        parts = d.split(":")
+        idx = int(parts[1]) if len(parts) > 1 and parts[1] else 0
+        return "cuda", idx
+    return "cpu", 0
+
+
 class WhisperASR:
     def __init__(self, model_name: str = "large-v3-turbo", device: str = "cuda",
                  compute_type: str = "float16", language: str = "en", beam_size: int = 5,
@@ -54,7 +64,9 @@ class WhisperASR:
         self.language = language
         self.beam_size = int(beam_size)
         self.word_timestamps = bool(word_timestamps)
-        self.model = WhisperModel(model_name, device=device, compute_type=compute_type)
+        ct_device, ct_index = _ct2_device(device)
+        self.model = WhisperModel(model_name, device=ct_device, device_index=ct_index,
+                                  compute_type=compute_type)
 
     def transcribe(self, path: str) -> ASRResult:
         segments, info = self.model.transcribe(
